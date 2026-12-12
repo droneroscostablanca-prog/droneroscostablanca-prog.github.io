@@ -8,4 +8,4 @@ atardecer_dron.jpg
 
 No subas el ZIP sin descomprimir. Si existen archivos anteriores, sustitúyelos.
 La imagen de fondo no contiene textos; los títulos y botones se crean con HTML.
-El botón de socio enlaza a https://forms.gle/3wX9oJAcuu3ULd7h8
+El botón de socio enlaza a https://docs.google.com/forms/d/e/1FAIpQLSfnX6rzsK71wz3JgqkNtgBhlUdrMsECHMfAklLTfOQ1xRXQ-Q/viewform?usp=sharing&ouid=117930893745460649391
