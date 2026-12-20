@@ -18,7 +18,25 @@
 <a aria-label="YouTube" href="https://www.youtube.com/channel/UCK1ML9EFjQYZbpcHgLz9mRQ" rel="noopener noreferrer" target="_blank" title="YouTube"><svg fill="none" height="22" style="vertical-align:middle" viewbox="0 0 24 24" width="24"><rect fill="currentColor" height="16" rx="5" width="22" x="1" y="4"></rect><path d="m10 8 6 4-6 4Z" fill="#0759af"></path></svg></a>
 <a aria-label="Facebook" href="https://www.facebook.com/profile.php?id=61568885157630" rel="noopener noreferrer" target="_blank" title="Facebook"><svg fill="currentColor" height="22" style="vertical-align:middle" viewbox="0 0 24 24" width="22"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.46H15.2c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.89h-2.33v6.99A10 10 0 0 0 22 12z"></path></svg></a>
 </div></nav></header>
-<main><section class="section" id="actividades"><div class="container"><div class="kicker">Nos vemos en el aire</div><h2>Actividades y encuentros</h2><p class="lead">Queremos organizar quedadas, encuentros, charlas e iniciativas para que los socios puedan disfrutar del mundo de los drones y conocer a otros pilotos. Las próximas actividades se anunciarán a través de nuestros canales oficiales.</p></div></section><section id="video-promocional" style="padding:40px 20px;text-align:center;background:#ffffff;">
+<main><section class="section" id="actividades"><div class="container"><div class="kicker">Nos vemos en el aire</div><h2>Actividades y encuentros</h2><p class="lead">Queremos organizar quedadas, encuentros, charlas e iniciativas para que los socios puedan disfrutar del mundo de los drones y conocer a otros pilotos. Las próximas actividades se anunciarán a través de nuestros canales oficiales.</p></div></section>
+<section class="section soft" id="calendario-eventos" style="padding-top:46px;padding-bottom:46px">
+  <div class="container">
+    <h2 style="margin-top:0">Calendario de actividades</h2>
+    <p class="lead">Consulta las próximas quedadas, charlas y actividades de Droneros Costa Blanca e inscríbete en las que te interesen.</p>
+    <div style="background:white;border:1px solid #cfe5f8;border-radius:20px;padding:24px;box-shadow:0 8px 20px #175f9a10">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <button id="dcb-luma-toggle" type="button" aria-expanded="false" aria-controls="dcb-luma-frame" style="background:var(--blue);color:white;border:0;border-radius:50px;padding:14px 22px;font:inherit;font-weight:700;cursor:pointer">Ver calendario aquí</button>
+        <a href="https://luma.com/droneroscostablanca" target="_blank" rel="noopener noreferrer" style="color:var(--navy);font-weight:700;text-decoration:underline">Abrir en Luma</a>
+      </div>
+      <p class="note" style="margin:14px 0">Al mostrar el calendario, tu navegador se conecta con Luma, un servicio externo sujeto a su <a href="https://luma.com/privacy" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;color:var(--navy)">política de privacidad</a>.</p>
+      <iframe id="dcb-luma-frame" title="Próximos eventos de Droneros Costa Blanca" data-calendar-src="https://luma.com/embed/calendar/cal-4J9E3K9hT7Bgkz8/events" width="600" height="450" hidden style="display:block;width:100%;height:450px;border:1px solid #bfcbda88;border-radius:12px"></iframe>
+    </div>
+  </div>
+</section>
+<script>
+(()=>{const b=document.getElementById('dcb-luma-toggle'),f=document.getElementById('dcb-luma-frame');b.addEventListener('click',()=>{const show=f.hidden;if(show){f.src=f.dataset.calendarSrc;f.hidden=false}else{f.hidden=true;f.removeAttribute('src')}b.setAttribute('aria-expanded',String(show));b.textContent=show?'Ocultar calendario':'Ver calendario aquí'})})();
+</script>
+<section id="video-promocional" style="padding:40px 20px;text-align:center;background:#ffffff;">
 <h2>Descubre Droneros Costa Blanca</h2>
 <p>Una pasión que nos une. ¡Forma parte de nuestra asociación!</p>
 <video controls="" playsinline="" preload="metadata" src="Droneros_Costa_Blanca_web.mp4" style="display:block;width:100%;max-width:340px;aspect-ratio:9/16;object-fit:contain;margin:20px auto;border-radius:14px;">
