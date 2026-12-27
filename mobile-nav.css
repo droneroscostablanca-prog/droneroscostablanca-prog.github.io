@@ -28,3 +28,39 @@
   header>nav.nav.dcb-nav-ready .brand img{width:36px;height:36px}
   header>nav.nav.dcb-nav-ready .dcb-mobile-join{padding-inline:7px}
 }
+
+/* DCB: ajustes compartidos de diseño adaptable y accesibilidad. */
+main, main section, main article, .container, .wrap {min-width:0}
+main img, main video, main iframe {max-width:100%}
+main img {height:auto}
+main p, main h1, main h2, main h3, footer {overflow-wrap:anywhere}
+main .btn, main .play-btn, main .course-note a {max-width:100%;white-space:normal;min-height:44px}
+main .cards > *, main .benefit-grid > *, main .tutorial-grid > *, main .hero-inner > * {min-width:0}
+@media (min-width:768px) and (max-width:1250px){
+ header>nav.nav {flex-direction:column;gap:8px;padding:8px 20px}
+ header>nav.nav .brand img {width:60px;height:60px}
+ header>nav.nav .links {justify-content:center;gap:8px 18px}
+ html {scroll-padding-top:150px}
+}
+@media (max-width:767px){
+ main .hero {min-height:0}
+ main .hero-content {padding:clamp(150px,48vw,230px) 16px 30px}
+ main .hero h1 {font-size:clamp(30px,8vw,48px)}
+ main .section {padding:40px 16px}
+ main .banner {padding:26px 18px}
+ main .buttons {gap:12px}
+ main .buttons .btn {width:100%;max-width:380px}
+ main .section h2 {font-size:clamp(27px,7vw,38px)}
+ main .lead {font-size:17px;line-height:1.6}
+ main .benefit {min-width:0}
+ main .course-note a, main .next-area button {min-height:44px}
+ main input:not([type=checkbox]):not([type=radio]), main select, main textarea {max-width:100%;font-size:16px}
+}
+@media (max-width:480px){
+ main .tutorial-grid {grid-template-columns:minmax(0,1fr)}
+ main .video-cover {padding:8px;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+ main .video-cover-copy strong {font-size:clamp(13px,4vw,17px);margin-bottom:5px}
+ main .play-btn {padding:8px 10px;font-size:13px}
+ main .next-area {flex-wrap:wrap}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
