@@ -21,18 +21,18 @@ HEADERS = {"User-Agent": "DCB-Enciclopedia/1.0 (control de enlaces oficiales; co
 BOE = "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-11377/metadatos"
 SOURCES = {
     "AESA categoria abierta": "https://www.seguridadaerea.gob.es/ambitos/drones/operaciones-uas-drones/operaciones-con-uas-drones---categoria-abierta-subcategorias-a1-a2-y-a3",
-    "EUR-Lex 2019/947": "https://eur-lex.europa.eu/eli/reg_impl/2019/947",
-    "EUR-Lex 2019/945": "https://eur-lex.europa.eu/eli/reg_del/2019/945",
+    "EASA normativa UAS": "https://www.easa.europa.eu/en/regulations/unmanned-aircraft-systems-uas",
+    "EASA reglas de acceso facil": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-unmanned-aircraft-systems",
 }
-def get(url, maximum=3_000_000):
-    with urllib.request.urlopen(urllib.request.Request(url,headers=HEADERS),timeout=14) as r:
+def get(url, maximum=3_000_000, accept="text/html,application/xhtml+xml"):
+    with urllib.request.urlopen(urllib.request.Request(url,headers={**HEADERS,"Accept":accept}),timeout=14) as r:
         content=r.read(maximum+1)
         if len(content)>maximum: raise ValueError("respuesta superior al límite")
         return content
 
 class MainText(html.parser.HTMLParser):
     def __init__(self):
-        super().__init__(convert_charrefs=True); self.parts=[]; self.skip=0; self.active=0; self.seen_main=False
+        super().__init__(convert_charrefs=True); self.parts=[]; self.all_parts=[]; self.skip=0; self.active=0; self.seen_main=False
     def handle_starttag(self,tag,attrs):
         if tag in {"script","style","nav","footer","header","noscript"}: self.skip+=1
         if tag in {"main","article"}: self.active+=1; self.seen_main=True
@@ -40,11 +40,17 @@ class MainText(html.parser.HTMLParser):
         if tag in {"script","style","nav","footer","header","noscript"}: self.skip=max(0,self.skip-1)
         if tag in {"main","article"}: self.active=max(0,self.active-1)
     def handle_data(self,data):
-        if not self.skip and self.active: self.parts.append(data)
+        if not self.skip:
+            self.all_parts.append(data)
+            if self.active: self.parts.append(data)
 def digest(url):
     raw=get(url); parser=MainText(); parser.feed(raw.decode("utf-8","replace"))
     text=re.sub(r"\s+"," "," ".join(parser.parts)).strip()
-    if len(text)<1800: raise ValueError("contenido principal insuficiente (posible redirección o bloqueo)")
+    if len(text)<1800:
+        broad=re.sub(r"\s+"," "," ".join(parser.all_parts)).strip()
+        if len(broad)>1800 and ((("2019/947" in broad or "2019/945" in broad) and "unmanned" in broad.lower()) or ("517/2024" in broad and "Artículo 8" in broad)):
+            text=broad
+        else: raise ValueError("contenido principal insuficiente (posible redirección o bloqueo)")
     return hashlib.sha256(text.encode()).hexdigest()
 
 def head(url):
@@ -67,13 +73,18 @@ def check():
     errors=[]
     required=bool(state.get("reviewRequired"))
     try:
-        raw=get(BOE)
+        raw=get(BOE,accept="application/xml")
         root=ET.fromstring(raw)
         version=next((x.text for x in root.iter() if x.tag.split("}")[-1]=="fecha_actualizacion"),None)
         if not version or not re.fullmatch(r"\d{8}T\d{6}Z",version): raise ValueError("metadato de fecha no reconocido")
         if version[:8] > state["reviewedAt"].replace("-","") or (old.get("BOE") and old["BOE"]!=version): required=True
         current["BOE"]=version
-    except Exception as e: errors.append("BOE: "+str(e)[:100])
+    except Exception as e:
+        try:
+            value=digest("https://www.boe.es/buscar/act.php?id=BOE-A-2024-11377")
+            if old.get("BOE texto HTML") and old["BOE texto HTML"]!=value: required=True
+            current["BOE texto HTML"]=value
+        except Exception as fallback: errors.append("BOE: "+str(e)[:55]+"; HTML: "+str(fallback)[:45])
     for name,url in SOURCES.items():
         try:
             value=digest(url)
