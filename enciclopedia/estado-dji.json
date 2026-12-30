@@ -1,7 +1,12 @@
 {
   "updatedAt": "2026-12-30",
-  "lastCheck": null,
+  "lastCheck": "2026-12-30",
   "lastCompleteCheck": null,
   "sources": {},
-  "errors": []
+  "errors": [
+    "Descargas DJI España: índice insuficiente, no se presupone que el catálogo esté vacío",
+    "Catálogo DJI España: índice insuficiente, no se presupone que el catálogo esté vacío",
+    "DJI Enterprise: índice insuficiente, no se presupone que el catálogo esté vacío",
+    "DJI Agriculture: índice insuficiente, no se presupone que el catálogo esté vacío"
+  ]
 }
