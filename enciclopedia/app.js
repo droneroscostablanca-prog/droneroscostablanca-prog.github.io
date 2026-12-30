@@ -16,7 +16,27 @@
   const compare=["","",""];
   const formatWeight=d=>d.peso==null?unknown:d.peso+" g";
   const sortNames=(a,b)=>(a.marca==="DJI"?0:1)-(b.marca==="DJI"?0:1)||fullName(a).localeCompare(fullName(b),"es",{numeric:true});
-  const thumbnail=d=>{const n=el("div","thumbnail "+d.tipo);n.setAttribute("role","img");n.setAttribute("aria-label","Ilustración genérica de dron "+typeNames[d.tipo].toLowerCase()+", no es una fotografía del modelo "+fullName(d));n.append(el("span","image-label","Ilustración de tipo"));return n;};
+  const photoIndex=window.DCB_FOTOS||{};
+  const photoPaths=new Map(),photoHashes=new Map();
+  for(const p of Object.values(photoIndex)){if(p?.archivo)photoPaths.set(p.archivo,(photoPaths.get(p.archivo)||0)+1);if(p?.sha256)photoHashes.set(p.sha256,(photoHashes.get(p.sha256)||0)+1);}
+  function thumbnail(d){
+    const wrapper=el("div","photo-wrap"),n=el("div","thumbnail");
+    const p=photoIndex[d.id];
+    const pending=()=>{
+      n.className="thumbnail photo-pending";
+      const title=el("strong",null,"Fotografía pendiente de verificar");
+      n.replaceChildren(title,el("span",null,fullName(d)),link("Ver imágenes del fabricante",d.fuente,"photo-official"));
+    };
+    wrapper.append(n);
+    if(!p||p.modelo!==fullName(d)||!p.archivo||!p.fuente||!p.autor||!p.licencia||!p.licenciaUrl||!p.sha256||photoPaths.get(p.archivo)!==1||photoHashes.get(p.sha256)!==1){pending();return wrapper;}
+    const picture=el("img","model-photo");
+    picture.alt="Fotografía de "+fullName(d);picture.loading="lazy";picture.decoding="async";picture.src=p.archivo;
+    const credit=el("div","photo-credit");
+    credit.append(link(p.autor,p.fuente), " · ",link(p.licencia,p.licenciaUrl)," · Imagen redimensionada");
+    picture.addEventListener("error",()=>{pending();credit.hidden=true;});
+    n.append(picture);wrapper.append(credit);
+    return wrapper;
+  }
   function button(label,cls,fn){const b=el("button",cls,label);b.type="button";b.addEventListener("click",fn);return b;}
   function addOption(s,value,label){const o=el("option",null,label);o.value=value;s.append(o);}
   [...new Set(models.map(d=>d.marca))].sort().forEach(b=>addOption($("brand"),b,b));
@@ -38,7 +58,7 @@
     const c=$("detail-content");c.replaceChildren();
     const top=el("div","detail-top"),info=el("div");
     top.append(thumbnail(d),info);
-    info.append(el("p","meta",typeNames[d.tipo]+" · "+(d.peso==null&&d.min==null?"Documentación oficial":"Datos del fabricante")),el("p",null,d.nota),el("p","note","Ilustración de tipo, no imagen exacta. La clase orientativa no sustituye la etiqueta física."));
+    info.append(el("p","meta",typeNames[d.tipo]+" · "+(d.peso==null&&d.min==null?"Documentación oficial":"Datos del fabricante")),el("p",null,d.nota),el("p","note","La clase orientativa no sustituye la etiqueta física."));
     c.append(top);
     const dl=el("dl","detail-spec");criteria.slice(2,10).forEach(([k,f])=>dl.append(el("dt",null,k),el("dd",null,f(d))));c.append(dl);
     const actions=el("div","detail-actions");
