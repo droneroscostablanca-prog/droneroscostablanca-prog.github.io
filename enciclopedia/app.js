@@ -8,14 +8,14 @@
   const normal=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
   const unknown="Consultar fabricante";
   const number=v=>v==null?unknown:Number(v).toLocaleString("es-ES",{maximumFractionDigits:2});
-  const mass=d=>Number.parseFloat(d.peso.replace("<","").replace(",","."));
+  const mass=d=>(d.peso==null?Infinity:(Number.parseFloat(d.peso.replace("<","").replace(",","."))||Infinity));
   const time=d=>d.min==null?unknown:number(d.min)+" min";
   const wind=d=>d.viento==null?unknown:number(d.viento)+" m/s (≈ "+number(Math.round(d.viento*3.6))+" km/h)";
   const fullName=d=>d.marca+" "+d.modelo;
   const typeNames={"compacto":"Compacto","cámara":"Cámara aérea","protegido":"Protegido / FPV comercial","profesional":"Profesional"};
   const compare=["","",""];
-  const formatWeight=d=>d.peso+" g";
-  const sortNames=(a,b)=>fullName(a).localeCompare(fullName(b),"es",{numeric:true});
+  const formatWeight=d=>d.peso==null?unknown:d.peso+" g";
+  const sortNames=(a,b)=>(a.marca==="DJI"?0:1)-(b.marca==="DJI"?0:1)||fullName(a).localeCompare(fullName(b),"es",{numeric:true});
   const thumbnail=d=>{const n=el("div","thumbnail "+d.tipo);n.setAttribute("role","img");n.setAttribute("aria-label","Ilustración genérica de dron "+typeNames[d.tipo].toLowerCase()+", no es una fotografía del modelo "+fullName(d));n.append(el("span","image-label","Ilustración de tipo"));return n;};
   function button(label,cls,fn){const b=el("button",cls,label);b.type="button";b.addEventListener("click",fn);return b;}
   function addOption(s,value,label){const o=el("option",null,label);o.value=value;s.append(o);}
@@ -38,7 +38,7 @@
     const c=$("detail-content");c.replaceChildren();
     const top=el("div","detail-top"),info=el("div");
     top.append(thumbnail(d),info);
-    info.append(el("p","meta",typeNames[d.tipo]+" · Datos del fabricante"),el("p",null,d.nota),el("p","note","Ilustración de tipo, no imagen exacta. La clase orientativa no sustituye la etiqueta física."));
+    info.append(el("p","meta",typeNames[d.tipo]+" · "+(d.peso==null&&d.min==null?"Documentación oficial":"Datos del fabricante")),el("p",null,d.nota),el("p","note","Ilustración de tipo, no imagen exacta. La clase orientativa no sustituye la etiqueta física."));
     c.append(top);
     const dl=el("dl","detail-spec");criteria.slice(2,10).forEach(([k,f])=>dl.append(el("dt",null,k),el("dd",null,f(d))));c.append(dl);
     const actions=el("div","detail-actions");
@@ -56,9 +56,9 @@
   $("detail").addEventListener("click",e=>{if(e.target===$("detail")){const r=$("detail").getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDetail();}});
   function renderCatalog(){
     const tokens=normal($("search").value).split(/\s+/).filter(Boolean);
-    let list=models.filter(d=>(!$("brand").value||d.marca===$("brand").value)&&(!$("type").value||d.tipo===$("type").value)&&tokens.every(t=>normal(fullName(d)).includes(t)));
+    let list=models.filter(d=>(!$("brand").value||d.marca===$("brand").value)&&(!$("type").value||d.tipo===$("type").value)&&tokens.every(t=>normal(fullName(d)).includes(t==="avatar"?"avata":t)));
     if($("sort").value==="weight")list.sort((a,b)=>mass(a)-mass(b)||sortNames(a,b));else if($("sort").value==="flight")list.sort((a,b)=>(b.min??-1)-(a.min??-1)||sortNames(a,b));else list.sort(sortNames);
-    const g=$("grid");g.replaceChildren();$("count").textContent=list.length+" de "+models.length+" fichas";
+    const g=$("grid");g.replaceChildren();$("count").textContent=list.length+" de "+models.length+" fichas · "+models.filter(d=>d.marca==="DJI").length+" DJI";
     if(!list.length){g.append(el("div","empty","No hay coincidencias. Prueba otro término o limpia los filtros."));return;}
     const fragment=document.createDocumentFragment();
     for(const d of list){
@@ -131,6 +131,14 @@
   }
   ["law-class","legacy-date","legacy-weight"].forEach(id=>$(id).addEventListener("change",renderLaw));
   renderCatalog();updateCompare();renderLaw();
+  // Catalog date and transparent updater status; only same-origin static data.
+  fetch("enciclopedia/estado-dji.json",{cache:"no-cache"}).then(r=>r.ok?r.json():Promise.reject()).then(s=>{
+    const f=d=>typeof d==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(d)?d.split("-").reverse().join("/"):"";
+    if(f(s.updatedAt))$("catalogue-date").textContent=f(s.updatedAt);
+    const status=$("dji-sync-status");
+    const fresh=s.lastCheck&&Date.now()-Date.parse(s.lastCheck)<3*864e5;
+    status.textContent=f(s.lastCheck)?("Último control DJI: "+f(s.lastCheck)+". "+(!fresh?"El control no está reciente. ":s.errors?.length?"Alguna fuente no se pudo leer; no se eliminan fichas. ":"")+"Consulta DJI para confirmar novedades y disponibilidad."):"Actualización diaria programada; pendiente de la primera comprobación automática.";
+  }).catch(()=>{const status=$("dji-sync-status");if(status)status.textContent="No se pudo consultar el estado de actualizaciones; consulta DJI para confirmar novedades.";});
   // Same-origin status file. The app works even if monitoring stops or the file is absent.
   fetch("enciclopedia/estado-normativa.json",{cache:"no-cache"}).then(r=>r.ok?r.json():Promise.reject()).then(s=>{
     if(s.reviewRequired===true)changed=true;
