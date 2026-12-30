@@ -1,8 +1,14 @@
 {
   "reviewedAt": "2026-12-30",
-  "lastCheck": null,
+  "lastCheck": "2026-12-30T08:32:12+00:00",
   "reviewRequired": false,
-  "fingerprints": {},
-  "checkFailures": [],
+  "fingerprints": {
+    "AESA categoria abierta": "3cc1fa79dfece5629c957fb952537901ff207aa9a7d6dac1ea3a1726e1fc9be0"
+  },
+  "checkFailures": [
+    "BOE: HTTP Error 400: Bad Request",
+    "EUR-Lex 2019/947: contenido principal insuficiente (posible redirección o bloqueo)",
+    "EUR-Lex 2019/945: contenido principal insuficiente (posible redirección o bloqueo)"
+  ],
   "brokenLinks": []
 }
