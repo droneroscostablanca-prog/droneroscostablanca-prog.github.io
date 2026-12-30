@@ -1,14 +1,14 @@
 {
   "reviewedAt": "2026-12-30",
-  "lastCheck": "2026-12-30T08:32:12+00:00",
+  "lastCheck": "2026-12-30T08:33:58+00:00",
   "reviewRequired": false,
   "fingerprints": {
-    "AESA categoria abierta": "3cc1fa79dfece5629c957fb952537901ff207aa9a7d6dac1ea3a1726e1fc9be0"
+    "AESA categoria abierta": "3cc1fa79dfece5629c957fb952537901ff207aa9a7d6dac1ea3a1726e1fc9be0",
+    "EASA normativa UAS": "4492377b6a3407eff3fda29f6617d69859ea6ce854982dada15a5e56d37ce4d8",
+    "EASA reglas de acceso facil": "f234026228f473e69e8ace2ad892683b6bf6a53de02f0b20a3aaea72638ca9c2"
   },
   "checkFailures": [
-    "BOE: HTTP Error 400: Bad Request",
-    "EUR-Lex 2019/947: contenido principal insuficiente (posible redirección o bloqueo)",
-    "EUR-Lex 2019/945: contenido principal insuficiente (posible redirección o bloqueo)"
+    "BOE: <urlopen error timed out>; HTML: <urlopen error timed out>"
   ],
   "brokenLinks": []
 }
