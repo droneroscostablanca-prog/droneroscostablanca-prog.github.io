@@ -19,16 +19,17 @@
   const photoIndex=window.DCB_FOTOS||{};
   const photoPaths=new Map(),photoHashes=new Map();
   for(const p of Object.values(photoIndex)){if(p?.archivo)photoPaths.set(p.archivo,(photoPaths.get(p.archivo)||0)+1);if(p?.sha256)photoHashes.set(p.sha256,(photoHashes.get(p.sha256)||0)+1);}
-  function thumbnail(d){
-    const wrapper=el("div","photo-wrap"),n=el("div","thumbnail");
+  function thumbnail(d,compact=false){
+    const wrapper=el("div","photo-wrap"+(compact?" photo-compact":"")),n=el("div","thumbnail");
     const p=photoIndex[d.id];
     const pending=()=>{
+      if(compact){wrapper.hidden=true;return;}
       n.className="thumbnail photo-pending";
       const title=el("strong",null,"Fotografía pendiente de verificar");
       n.replaceChildren(title,el("span",null,fullName(d)),link("Ver imágenes del fabricante",d.fuente,"photo-official"));
     };
     wrapper.append(n);
-    if(!p||p.modelo!==fullName(d)||!p.archivo||!p.fuente||!p.autor||!p.licencia||!p.licenciaUrl||!p.sha256||photoPaths.get(p.archivo)!==1||photoHashes.get(p.sha256)!==1){pending();return wrapper;}
+    if(!p||p.modelo!==fullName(d)||!p.archivo||!p.fuente||!p.autor||!p.licencia||!p.licenciaUrl||!p.sha256||photoPaths.get(p.archivo)!==1||photoHashes.get(p.sha256)!==1){if(compact)return null;pending();return wrapper;}
     const picture=el("img","model-photo");
     picture.alt="Fotografía de "+fullName(d);picture.loading="lazy";picture.decoding="async";picture.src=p.archivo;
     const credit=el("div","photo-credit");
@@ -74,20 +75,54 @@
   $("close-detail").addEventListener("click",closeDetail);
   $("detail").addEventListener("close",()=>{if(lastDetailTrigger?.isConnected)lastDetailTrigger.focus();});
   $("detail").addEventListener("click",e=>{if(e.target===$("detail")){const r=$("detail").getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDetail();}});
+  const pageSize=8;
+  let resultPage=0;
+  let lastSearchKey="";
+  const queryText=s=>normal(s).replace(/\bavatar(?=\b|\d)/g,"avata");
+  const compactText=s=>queryText(s).replace(/[^a-z0-9]/g,"");
+  const searchRank=(d,q)=>{
+    const m=compactText(d.modelo),full=compactText(fullName(d)),key=compactText(q);
+    if(!key)return 0;
+    if(m===key||full===key)return 0;
+    if(m.startsWith(key)||full.startsWith(key))return 1;
+    return 2;
+  };
   function renderCatalog(){
-    const tokens=normal($("search").value).split(/\s+/).filter(Boolean);
-    let list=models.filter(d=>(!$("brand").value||d.marca===$("brand").value)&&(!$("type").value||d.tipo===$("type").value)&&tokens.every(t=>normal(fullName(d)).includes(t==="avatar"?"avata":t)));
-    if($("sort").value==="weight")list.sort((a,b)=>mass(a)-mass(b)||sortNames(a,b));else if($("sort").value==="flight")list.sort((a,b)=>(b.min??-1)-(a.min??-1)||sortNames(a,b));else list.sort(sortNames);
-    const g=$("grid");g.replaceChildren();$("count").textContent=list.length+" de "+models.length+" fichas · "+models.filter(d=>d.marca==="DJI").length+" DJI";
-    if(!list.length){g.append(el("div","empty","No hay coincidencias. Prueba otro término o limpia los filtros."));return;}
+    const q=queryText($("search").value);
+    const tokens=q.split(/\s+/).filter(Boolean);
+    const brand=$("brand").value,type=$("type").value,order=$("sort").value;
+    const searchKey=JSON.stringify([q,brand,type,order]);
+    if(lastSearchKey!==searchKey){resultPage=0;lastSearchKey=searchKey;}
+    const g=$("grid"),pages=$("results-pages"),results=$("search-results");
+    g.replaceChildren();pages.replaceChildren();pages.hidden=true;
+    $("catalog-summary").textContent=models.length+" modelos disponibles · "+models.filter(d=>d.marca==="DJI").length+" DJI";
+    $("reset").hidden=!(q||brand||type||order!=="name");
+    $("results-note").hidden=true;
+    $("catalog-help").hidden=true;
+    // Keep the search screen empty until the visitor expresses search intent.
+    const active=compactText(q).length>=2||!!brand||!!type;
+    results.hidden=!active;
+    if(!active){$("count").textContent="";if(q)$("catalog-summary").textContent="Escribe al menos dos caracteres para buscar.";return;}
+    const key=compactText(q);
+    let list=models.filter(d=>(!brand||d.marca===brand)&&(!type||d.tipo===type)&&(!key||compactText(fullName(d)).includes(key)||tokens.every(t=>compactText(fullName(d)).includes(compactText(t)))));
+    if(order==="weight")list.sort((a,b)=>mass(a)-mass(b)||sortNames(a,b));
+    else if(order==="flight")list.sort((a,b)=>(b.min??-1)-(a.min??-1)||sortNames(a,b));
+    else list.sort((a,b)=>searchRank(a,q)-searchRank(b,q)||sortNames(a,b));
+    if(!list.length){$("catalog-help").hidden=false;$("count").textContent="Sin coincidencias";g.append(el("div","empty","Prueba con el nombre del modelo, la marca o menos palabras."));return;}
+    const totalPages=Math.ceil(list.length/pageSize);
+    resultPage=Math.max(0,Math.min(resultPage,totalPages-1));
+    const first=resultPage*pageSize,end=Math.min(first+pageSize,list.length);
+    $("count").textContent=list.length===1?"1 resultado":list.length+" resultados"+(totalPages>1?" · "+(first+1)+"–"+end:"");
+    $("results-note").hidden=false;
     const fragment=document.createDocumentFragment();
-    for(const d of list){
+    for(const d of list.slice(first,end)){
       const card=el("article","drone-card"),body=el("div","card-main");
-      card.append(thumbnail(d),body);
-      body.append(el("p","brand-name",d.marca.toUpperCase()),el("h3",null,d.modelo));
-      const specs=el("div","spec-mini");
-      for(const [value,name] of [[formatWeight(d),"Peso publicado"],[d.min==null?"—":time(d),"Vuelo máximo"]]){const n=el("div");n.append(el("strong",null,value),el("small",null,name));specs.append(n);}
-      body.append(specs,el("p","class-tag","Clase: "+d.clase));
+      const photo=thumbnail(d,true);
+      if(photo)card.append(photo);
+      card.append(body);
+      body.append(el("p","brand-name",d.marca.toUpperCase()+" · "+typeNames[d.tipo]),el("h3",null,d.modelo));
+      const specs=el("p","search-specs",[d.peso==null?null:formatWeight(d),d.min==null?null:time(d),"Clase: "+d.clase].filter(Boolean).join(" · "));
+      body.append(specs);
       const actions=el("div","card-actions");
       const open=button("Ver ficha","action blue",()=>showDetail(d,open));open.setAttribute("aria-label","Ver ficha de "+fullName(d));
       const chosen=compare.includes(d.id);
@@ -95,6 +130,13 @@
       actions.append(open,cmp);body.append(actions);fragment.append(card);
     }
     g.append(fragment);
+    if(totalPages>1){
+      const navigate=step=>{resultPage+=step;renderCatalog();$("count").focus();};
+      const prev=button("Anterior","secondary",()=>navigate(-1)),next=button("Siguiente","secondary",()=>navigate(1));
+      prev.disabled=resultPage===0;next.disabled=resultPage===totalPages-1;
+      pages.append(prev,el("span","page-info","Página "+(resultPage+1)+" de "+totalPages),next);
+      pages.hidden=false;
+    }
   }
   function toggleCompare(id){
     const i=compare.indexOf(id);
@@ -116,7 +158,8 @@
   }
   $("clear-compare").addEventListener("click",()=>{compare.fill("");updateCompare();renderCatalog();});
   ["search","brand","type","sort"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",renderCatalog));
-  $("reset").addEventListener("click",()=>{$("search").value="";$("brand").value="";$("type").value="";$("sort").value="name";renderCatalog();});
+  $("catalog-search").addEventListener("submit",e=>{e.preventDefault();renderCatalog();if(!$("search-results").hidden)$("count").focus();else $("search").focus();});
+  $("reset").addEventListener("click",()=>{$("search").value="";$("brand").value="";$("type").value="";$("sort").value="name";renderCatalog();$("search").focus();});
   // Shared normative snapshot; no personalized information is collected or persisted.
   const REVIEW="2026-12-30";
   const expires=new Date(REVIEW+"T00:00:00Z").getTime()+180*864e5;
