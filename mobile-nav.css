@@ -64,3 +64,65 @@ main .cards > *, main .benefit-grid > *, main .tutorial-grid > *, main .hero-inn
  main .next-area {flex-wrap:wrap}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* DCB · colección propia de pictogramas de navegación (opción A).
+   Los iconos son decorativos: el texto y las etiquetas de accesibilidad se mantienen.
+   Recursos incrustados, sin bibliotecas externas ni solicitudes adicionales. */
+header>nav.nav>.links>a[href="index.html"],
+header>nav.nav>.links>a[href="quienes-somos.html"],
+header>nav.nav>.links>a[href="quienes-somos.html#objetivos"],
+header>nav.nav>.links>a[href="actividades.html"],
+header>nav.nav>.links>a[href="academia.html"],
+header>nav.nav>.links>a[href="enciclopedia.html"],
+header>nav.nav>.links>a[href="index.html#ventajas-socios"],
+header>nav.nav>.links>a[href="socios.html"],
+header>nav.nav>.links>a[href="contacto.html"]{
+  display:inline-flex;align-items:center;gap:7px;white-space:nowrap;min-width:0;
+}
+header>nav.nav>.links>a[href="index.html"]::before,
+header>nav.nav>.links>a[href="quienes-somos.html"]::before,
+header>nav.nav>.links>a[href="quienes-somos.html#objetivos"]::before,
+header>nav.nav>.links>a[href="actividades.html"]::before,
+header>nav.nav>.links>a[href="academia.html"]::before,
+header>nav.nav>.links>a[href="enciclopedia.html"]::before,
+header>nav.nav>.links>a[href="index.html#ventajas-socios"]::before,
+header>nav.nav>.links>a[href="socios.html"]::before,
+header>nav.nav>.links>a[href="contacto.html"]::before{
+  content:"";display:inline-block;flex:0 0 20px;width:20px;height:20px;
+  background-image:var(--dcb-nav-icon);background-position:center;background-repeat:no-repeat;background-size:contain;
+}
+header>nav.nav>.links>a[href="index.html"]{--dcb-nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23ffb04c%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2011%2012%204l9%207M6%2010v11h12V10M10%2021v-6h4v6M9%203h6%22%2F%3E%3C%2Fsvg%3E")}
+header>nav.nav>.links>a[href="quienes-somos.html"]{--dcb-nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23ffb04c%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%229%22%20cy%3D%228%22%20r%3D%222.7%22%2F%3E%3Ccircle%20cx%3D%2217.5%22%20cy%3D%229%22%20r%3D%222.1%22%2F%3E%3Cpath%20d%3D%22M3.3%2020v-2.6a5.8%205.8%200%200%201%2011.4%200V20ZM17%2020h4v-2.1a4%204%200%200%200-3.3-3.9%22%2F%3E%3C%2Fsvg%3E")}
+header>nav.nav>.links>a[href="quienes-somos.html#objetivos"]{--dcb-nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23ffb04c%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.2%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%224.4%22%2F%3E%3Cpath%20d%3D%22M12%201.6v3.6m0%2013.6v3.6M1.6%2012h3.6m13.6%200h3.6M11%2013l4.5-4.5%22%2F%3E%3C%2Fsvg%3E")}
+header>nav.nav>.links>a[href="actividades.html"]{--dcb-nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23ffb04c%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%225%22%20cy%3D%2218.5%22%20r%3D%222.1%22%2F%3E%3Ccircle%20cx%3D%2218.5%22%20cy%3D%225%22%20r%3D%222.1%22%2F%3E%3Cpath%20d%3D%22M7.2%2018.5h3V13h6.2V8.1M3%208.5h4v-4m-4%200h8%22%2F%3E%3C%2Fsvg%3E")}
+header>nav.nav>.links>a[href="academia.html"]{--dcb-nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23ffb04c%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%208%209%206.3%203.6%205.7V19l5.4.5%203%201.5%203-1.5%205.4-.5V5.7L15%206.3%2012%208Zm0%200v13M6%2011l3%20.8M6%2015l3%20.8M15%2011.8l3-.8M9%202.8h6%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%222.8%22%20r%3D%22.85%22%2F%3E%3C%2Fsvg%3E")}
+header>nav.nav>.links>a[href="enciclopedia.html"]{--dcb-nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23ffb04c%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%229%22%20y%3D%228.5%22%20width%3D%226%22%20height%3D%227.5%22%20rx%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M9%2010%205%207H3m12%203%204-3h2M9%2015l-4%203H3m12-3%204%203h2%22%2F%3E%3Ccircle%20cx%3D%224%22%20cy%3D%226%22%20r%3D%222.7%22%2F%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%226%22%20r%3D%222.7%22%2F%3E%3Ccircle%20cx%3D%224%22%20cy%3D%2219%22%20r%3D%222.7%22%2F%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2219%22%20r%3D%222.7%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.4%22%2F%3E%3C%2Fsvg%3E")}
+header>nav.nav>.links>a[href="index.html#ventajas-socios"]{--dcb-nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%2310254b%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%222.5%22%20y%3D%226.3%22%20width%3D%2219%22%20height%3D%2212.2%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M3%2010h18M6%2015h4.5M16%2011.5l1.2%202.5%202.8.4-2%201.9.5%202.4-2.5-1.2-2.3%201.2.5-2.4-1.9-1.9%202.7-.4Z%22%2F%3E%3C%2Fsvg%3E")}
+header>nav.nav>.links>a[href="socios.html"]{--dcb-nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23ffb04c%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%227%22%20r%3D%223%22%2F%3E%3Cpath%20d%3D%22M2.8%2020.5V17a7.2%207.2%200%200%201%2012.2-2.2m-12.2%205.7H15%22%2F%3E%3Ccircle%20cx%3D%2219%22%20cy%3D%2215%22%20r%3D%224%22%2F%3E%3Cpath%20d%3D%22M19%2012.8v4.4m-2.2-2.2h4.4%22%2F%3E%3C%2Fsvg%3E")}
+header>nav.nav>.links>a[href="contacto.html"]{--dcb-nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23ffb04c%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%225.5%22%20width%3D%2218%22%20height%3D%2213%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22m4%207%208%206%208-6M4%2017l5-4.5m11%204.5-5-4.5M8.8%203.6q3.2-3.6%206.4%200%22%2F%3E%3C%2Fsvg%3E")}
+
+/* Mantener dos filas cómodas cuando el ancho del menú lo exige. */
+@media(min-width:1251px){
+ header>nav.nav{max-width:1600px;gap:24px;padding:9px 24px}
+ header>nav.nav .brand{gap:12px}
+ header>nav.nav .brand img{width:74px;height:74px}
+ header>nav.nav .brand-copy{padding-left:12px}
+ header>nav.nav .brand strong{font-size:clamp(21px,1.9vw,27px)}
+ header>nav.nav>.links{min-width:0;gap:5px 15px;align-content:center;justify-content:flex-start}
+ header>nav.nav>.links>a{font-size:14px}
+}
+@media(min-width:768px) and (max-width:1250px){
+ header>nav.nav>.links{gap:5px 16px}
+}
+@media(max-width:767px){
+ header>nav.nav.dcb-nav-ready>.links>a:not([aria-label]){gap:11px;white-space:normal}
+ header>nav.nav.dcb-nav-ready>.links>a:not([aria-label])::before{flex-basis:22px;width:22px;height:22px}
+ header>nav.nav.dcb-nav-ready>.links>a[href="index.html#ventajas-socios"]{color:#10254b;background:#ffad43;padding:10px 12px}
+}
+@media(min-width:360px) and (max-width:767px){
+ header>nav.nav.dcb-nav-ready>.dcb-mobile-join{gap:4px}
+ header>nav.nav.dcb-nav-ready>.dcb-mobile-join::before{
+  content:"";display:inline-block;flex:0 0 15px;width:15px;height:15px;
+  background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%2310254b%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%227%22%20r%3D%223%22%2F%3E%3Cpath%20d%3D%22M2.8%2020.5V17a7.2%207.2%200%200%201%2012.2-2.2m-12.2%205.7H15%22%2F%3E%3Ccircle%20cx%3D%2219%22%20cy%3D%2215%22%20r%3D%224%22%2F%3E%3Cpath%20d%3D%22M19%2012.8v4.4m-2.2-2.2h4.4%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;
+ }
+}
