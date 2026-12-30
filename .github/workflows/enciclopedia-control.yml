@@ -1,0 +1,36 @@
+name: Enciclopedia DCB · Control mensual de fuentes
+on:
+  schedule:
+    - cron: '25 5 4 * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/enciclopedia-control.yml'
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: enciclopedia-control
+  cancel-in-progress: false
+jobs:
+  control:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Comprobar fuentes oficiales
+        run: python3 enciclopedia/monitor.py
+      - name: Guardar únicamente el estado técnico
+        run: |
+          git config user.name "DCB Enciclopedia"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add enciclopedia/estado-normativa.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Enciclopedia: control técnico de fuentes"
+          git push
+      - name: Solicitar actualización de GitHub Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        continue-on-error: true
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
